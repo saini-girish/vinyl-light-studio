@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="PollTask" extends="Task">
+  <interface>
+    <field id="host" type="string"/>
+    <field id="poke" type="boolean" alwaysNotify="true"/>
+    <field id="status" type="assocarray"/>
+    <field id="albums" type="assocarray"/>
+    <field id="tracklist" type="assocarray"/>
+    <field id="spotify" type="assocarray"/>
+    <field id="queue" type="assocarray"/>
+    <field id="connection" type="assocarray" alwaysNotify="true"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Http.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/PollTask.brs"/>
+</component>

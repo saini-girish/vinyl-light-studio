@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vinyl Light Studio — full-screen Now Playing for Roku (1920x1080) -->
+<component name="MainScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs"/>
+  <children>
+    <Poster id="bg" uri="pkg:/images/background_fhd.jpg" width="1920" height="1080"/>
+    <Rectangle id="themeBg" width="1920" height="1080" visible="false"/>
+    <Rectangle id="themeShade" width="1920" height="1080" color="0x080C12B0" visible="false"/>
+
+    <!-- Top bar -->
+    <Label id="connLabel" translation="[48,0]" width="700" height="72" vertAlign="center" color="0x8E7FA0FF"/>
+    <Label id="topLabel" text="NOW PLAYING" translation="[660,0]" width="600" height="72" horizAlign="center" vertAlign="center" color="0xD8C4F3FF"/>
+    <Group id="pills"/>
+    <Rectangle id="topRule" translation="[0,72]" width="1920" height="1" color="0xFFFFFF16"/>
+
+    <!-- Left: artwork + album name + artist -->
+    <Group id="left">
+      <Poster id="coverShadow" uri="pkg:/images/cover_shadow.png" width="620" height="620"/>
+      <MaskGroup id="coverMask" maskUri="pkg:/images/cover_mask.png" maskSize="[460,460]">
+        <Rectangle id="coverFill" width="460" height="460" color="0x383049FF"/>
+        <Poster id="cover" width="460" height="460" loadWidth="460" loadHeight="460" loadDisplayMode="scaleToZoom"/>
+      </MaskGroup>
+      <Label id="sourceLabel" height="24" horizAlign="center" vertAlign="center" color="0xBEA4D6FF"/>
+      <Label id="titleLabel" horizAlign="center" vertAlign="center" wrap="true" maxLines="2" color="0xFAF4FFFF"/>
+      <Label id="artistLabel" height="40" horizAlign="center" vertAlign="center" color="0xC9BCD6FF"/>
+      <Label id="albumLabel" height="30" horizAlign="center" vertAlign="center" color="0x9E8FB0FF"/>
+      <Label id="measureLabel" opacity="0" translation="[0,-400]"/>
+    </Group>
+
+    <!-- Right: tracklist panel -->
+    <Group id="panel" translation="[1068,117]">
+      <Poster id="panelFill" uri="pkg:/images/round_fill_lg.9.png" width="807" height="903" blendColor="0x211B2BC0"/>
+      <Poster id="panelBorder" uri="pkg:/images/round_border_lg.9.png" width="807" height="903" blendColor="0x594A6CFF"/>
+      <Label id="panelTitle" translation="[34,0]" width="560" height="78" vertAlign="center" color="0xFAF4FFFF"/>
+      <Label id="panelMeta" translation="[573,0]" width="200" height="78" horizAlign="right" vertAlign="center" color="0xA898B8FF"/>
+      <Rectangle id="panelRule" translation="[1,78]" width="805" height="1" color="0xFFFFFF18"/>
+      <Group id="trackClip" translation="[0,92]">
+        <Group id="trackContent"/>
+      </Group>
+    </Group>
+
+    <!-- Bottom: 12 light colours (7 Nanoleaf, 2 Kitchen, 3 Bedroom) -->
+    <Group id="colourBar" translation="[0,1044]"/>
+
+    <!-- Feedback toast -->
+    <Group id="toast" visible="false">
+      <Poster id="toastFill" uri="pkg:/images/round_fill_sm.9.png" blendColor="0x2B2236F2"/>
+      <Poster id="toastBorder" uri="pkg:/images/round_border_sm.9.png" blendColor="0x805CA2FF"/>
+      <Label id="toastLabel" horizAlign="center" vertAlign="center" color="0xFAF4FFFF"/>
+    </Group>
+    <Timer id="toastTimer" repeat="false" duration="2.8"/>
+  </children>
+</component>

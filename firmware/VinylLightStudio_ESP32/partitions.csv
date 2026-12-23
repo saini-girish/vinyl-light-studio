@@ -1,0 +1,12 @@
+# Vinyl Light Studio 16MB dual-bank web OTA layout
+# Initial upgrade from v0.9.9c requires a NEW FORMAT and JSON backup restore.
+# Existing app0 stays at 0x10000, so first USB upload boots normally.
+# Preserve the old 4MB range 0x310000-0x3fffff; do not erase full flash.
+# 9MiB new LittleFS: 0x400000-0xcfffff; second OTA app: 0xd00000-0xffffff.
+# No coredump partition in this layout.
+# Name,  Type, SubType, Offset, Size, Flags
+nvs,     data, nvs,      0x9000,   0x5000,
+otadata, data, ota,      0xE000,   0x2000,
+app0,    app,  ota_0,    0x10000,  0x300000,
+spiffs,  data, spiffs,   0x400000, 0x900000,
+app1,    app,  ota_1,    0xD00000, 0x300000,

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="CommandTask" extends="Task">
+  <interface>
+    <field id="url" type="string"/>
+    <field id="kind" type="string"/>
+    <field id="result" type="assocarray"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Http.brs"/>
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.functionName = "runCommand"
+end sub
+
+sub runCommand()
+    ' Hue changes go through the bridge over HTTPS, so allow plenty of time.
+    r = vlsHttp("POST", m.top.url, 15000)
+    data = r.data
+    if type(data) <> "roAssociativeArray" then data = {}
+    m.top.result = { kind: m.top.kind, ok: r.ok, code: r.code, error: r.error, data: data }
+end sub
+  ]]></script>
+</component>
