@@ -42,6 +42,6 @@ Check the exact breakout pinout before applying power. Keep the signal lines at 
 6. If you use Hue, configure the two kitchen light IDs in `Config.local.h`. For bedroom lights, open **Configure**, discover your Hue lights, and assign the three positions. Test one room at a time.
 7. For Spotify, use the USB pairing utility with your own Spotify app and the redirect URI shown by the utility. For Roku, follow the companion guide and enter your ESP32's local IP with the Roku remote's **`*`** button.
 
-Keep the ESP32 dashboard on your local network. The public example uses simulated controls and can be tried independently of the hardware.
+Keep the ESP32 dashboard on your local network. The standalone example uses simulated controls and can be tried independently of the hardware.
 
-[Interactive example](https://vinyl-light-studio-demo.girishsaini216.chatgpt.site) · [Roku guide](roku/README_VLS_v0_7.md)
+[Interactive example](docs/index.html) · [Roku guide](roku/README_VLS_v0_7.md)

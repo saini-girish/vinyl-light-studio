@@ -2,10 +2,10 @@
 
 Vinyl Light Studio turns a physical record into a lighting preset. An ESP32-S3 reads NFC tags, looks up a saved record, and sends that record's colours to Nanoleaf and Philips Hue. Its local web dashboard manages records, layouts, moods and lighting presets. A Roku companion displays what is playing and can control room lighting. Spotify is optional.
 
-**[Open the interactive example](https://vinyl-light-studio-demo.girishsaini216.chatgpt.site)**  
+**[Download the HTML demo](docs/index.html)** and open it in a browser.  
 **[Parts list, wiring and assembly](ASSEMBLY.md)**
 
-The example uses the same v1.0u dashboard as the ESP32. Pick a record, open Now Playing, try Palette Carousel, or edit a palette in Configure. The sample records, covers, tracks and Spotify queue are fictional. Commands run in the browser and reset on reload.
+The example uses the same v1.0u dashboard as the ESP32. Pick a record, open Now Playing, try Palette Carousel, or edit a palette in Configure. The example includes the saved 47-record collection, artwork, palettes, and available tracklists. Spotify playback is simulated. Commands run in the browser and reset on reload.
 
 ## Source
 
@@ -17,7 +17,7 @@ The example uses the same v1.0u dashboard as the ESP32. Pick a record, open Now 
 | `tools/discogs_release_export.py` and `tools/download_covers.py` | Optional utilities for reading your own Discogs release list |
 | `docs/` | Static example website and assembly page |
 
-This public package uses a configuration template and original sample artwork. Keep bridge credentials, Wi-Fi settings, NFC tag mappings and personal workspace backups on your own device. Hardware and Arduino compilation need verification on the target ESP32-S3 board.
+The firmware uses a configuration template and example artwork. Keep bridge credentials, Wi-Fi settings, NFC tag mappings and personal workspace backups on your own device. Hardware and Arduino compilation need verification on the target ESP32-S3 board.
 
 For GitHub Pages, publish `main` from `/docs`. The dashboard also opens locally from `docs/index.html`.
 
