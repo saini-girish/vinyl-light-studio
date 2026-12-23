@@ -1,6 +1,6 @@
 # Vinyl Light Studio
 
-Vinyl Light Studio turns a physical record into a lighting preset. An ESP32-S3 reads NFC tags, looks up a saved record, and sends that record's colours to Nanoleaf and Philips Hue. Its local web dashboard manages records, layouts, moods and lighting presets. A Roku companion displays what is playing and can control room lighting. Spotify is optional.
+Vinyl Light Studio turns a physical record into a lighting preset. An ESP32-S3 reads NFC tags, looks up the saved record, and sends its colours to Nanoleaf and Philips Hue lights. The local web dashboard manages records, layouts, moods, and lighting presets. The Roku companion displays what’s playing, shows album artwork, and can control room lighting. With the optional Spotify integration, the system automatically detects the current track, extracts a palette from its album artwork, and adapts the smart lights as playback changes.
 
 **[Download the HTML demo](docs/index.html)** and open it in a browser.  
 **[Parts list, wiring and assembly](ASSEMBLY.md)**
